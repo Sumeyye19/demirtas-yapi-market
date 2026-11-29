@@ -1,0 +1,42 @@
+{
+  "tarih": "2026-11-29T21:32:27.597Z",
+  "ozet": {
+    "cariToplamSatir": 312,
+    "cariAktarilan": 309,
+    "cariGuncellenen": 3,
+    "cariAtlanan": 0,
+    "urunToplamSatir": 498,
+    "urunAktarilan": 6,
+    "urunGuncellenen": 492,
+    "urunAtlanan": 0
+  },
+  "duzeltmeler": [
+    "Cari Satir 18: Kod eksikti, otomatik 'CR-OTO-0017' atandi (Kaya Nalbur (eski kayıt)).",
+    "Cari Satir 22: Kod eksikti, otomatik 'CR-OTO-0021' atandi (Yıldırım Yapı Market A.Ş.).",
+    "Cari Satir 47: Kod eksikti, otomatik 'CR-OTO-0046' atandi (Uysal İzolasyon Ltd.).",
+    "Cari Satir 50: Kod eksikti, otomatik 'CR-OTO-0049' atandi (Ünal Mimarlık (eski kayıt)).",
+    "Cari Satir 54: Kod eksikti, otomatik 'CR-OTO-0053' atandi (Kılıç Tesisat (eski kayıt)).",
+    "Cari Satir 56: Kod eksikti, otomatik 'CR-OTO-0055' atandi (Halil Çelik - Çelik İnşaat).",
+    "Cari Satir 64: Kod eksikti, otomatik 'CR-OTO-0063' atandi (Çelik Elektrik A.Ş.).",
+    "Cari Satir 98: Kod eksikti, otomatik 'CR-OTO-0097' atandi (DEMIR MIMARLIK LTD STI).",
+    "Cari Satir 123: Kod eksikti, otomatik 'CR-OTO-0122' atandi (Yılmaz İnşaat Ltd. Şti.).",
+    "Cari Satir 124: Kod eksikti, otomatik 'CR-OTO-0123' atandi (Erdoğan Elektrik (eski kayıt)).",
+    "Cari Satir 149: Kod eksikti, otomatik 'CR-OTO-0148' atandi (ÇELIK TESISAT LTD STI).",
+    "Cari Satir 165: Kod eksikti, otomatik 'CR-OTO-0164' atandi (YILDIZ SERAMIK LTD STI).",
+    "Cari Satir 207: Kod eksikti, otomatik 'CR-OTO-0206' atandi (KARA YAPI MALZEMELERI).",
+    "Cari Satir 222: Kod eksikti, otomatik 'CR-OTO-0221' atandi (DOGAN YAPI MARKET LTD STI).",
+    "Cari Satir 224: Kod eksikti, otomatik 'CR-OTO-0223' atandi (Koç Seramik Ltd.).",
+    "Cari Satir 229: Kod eksikti, otomatik 'CR-OTO-0228' atandi (Bozkurt Yapı Ltd.).",
+    "Cari Satir 253: Kod eksikti, otomatik 'CR-OTO-0252' atandi (Bayram Tesisat Ltd.).",
+    "Cari Satir 258: Kod eksikti, otomatik 'CR-OTO-0257' atandi (Aslan Mimarlık San. ve Tic. A.Ş.).",
+    "Cari Satir 259: Kod eksikti, otomatik 'CR-OTO-0258' atandi (AKBULUT TAAHHÜT).",
+    "Cari Satir 263: Kod eksikti, otomatik 'CR-OTO-0262' atandi (BASARAN TAAHHÜT LTD STI).",
+    "Cari Satir 272: Kod eksikti, otomatik 'CR-OTO-0271' atandi (ATEŞ MIMARLIK).",
+    "Cari Satir 280: Kod eksikti, otomatik 'CR-OTO-0279' atandi (Tekin Gayrimenkul A.Ş.).",
+    "Cari Satir 294: Kod eksikti, otomatik 'CR-OTO-0293' atandi (Gündoğdu Yapı Market)."
+  ],
+  "uyarilar": [
+    "Cari 'Ali Sevim - Sevim Elektrik' (120.01.274): Risk/Konkordato notu nedeniyle BLOKE durumuna alindi.",
+    "Cari 'Uçar Tesisat Tic. Ltd. Şti.' (120.01.065): Risk/Konkordato notu nedeniyle BLOKE durumuna alindi."
+  ]
+}

@@ -1,0 +1,181 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String
+  email     String     @unique
+  password  String
+  role      String     // PATRON, MUHASEBE, DEPO, SATISCI
+  createdAt DateTime   @default(now())
+  logs      AuditLog[]
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String   // CREATE, UPDATE, DELETE, IMPORT, APPROVE
+  entity    String   // Cari, Urun, Siparis, Fatura, Tahsilat, Stok
+  entityId  String
+  details   String
+  createdAt DateTime @default(now())
+}
+
+model Cari {
+  id             Int            @id @default(autoincrement())
+  cariKodu       String         @unique
+  unvan          String
+  tipi           String         // MUSTERI, TEDARIKCI
+  vknTckn        String?
+  vergiDairesi   String?
+  telefon        String?
+  eposta         String?
+  il             String?
+  ilce           String?
+  riskLimiti     Float?         // null = limitsiz
+  doviz          String         @default("TRY") // TRY, EUR
+  bakiye         Float          @default(0) // + = bize borçlu, - = bizim borcumuz (alacaklı)
+  satisci        String?
+  durum          String         @default("AKTIF") // AKTIF, PASIF, BLOKE
+  notlar         String?
+  sonIslemTarihi DateTime?
+  createdAt      DateTime       @default(now())
+  hareketler     CariHareket[]
+  siparisler     Siparis[]
+  faturalar      Fatura[]
+  tahsilatlar    Tahsilat[]
+}
+
+model CariHareket {
+  id          Int      @id @default(autoincrement())
+  cariId      Int
+  cari        Cari     @relation(fields: [cariId], references: [id])
+  tarih       DateTime
+  vadeTarihi  DateTime?
+  belgeNo     String?
+  aciklama    String
+  borc        Float    @default(0) // Müşteri borçlandı (+)
+  alacak      Float    @default(0) // Müşteri ödedi veya tedarikçiden mal aldık (-)
+  doviz       String   @default("TRY")
+  kur         Float    @default(1)
+  createdAt   DateTime @default(now())
+}
+
+model Urun {
+  id              Int            @id @default(autoincrement())
+  stokKodu        String         @unique
+  urunAdi         String
+  kategori        String
+  anaBirim        String         // TORBA, KG, ADET, M2, MT, KUTU, PAKET, KOVA, RULO, TON
+  altBirim        String?        // KG, M2, ADET, MT
+  cevrimKatsayisi Float          @default(1) // Örn: 1 torba = 50 kg ise 50
+  alisFiyati      Float          @default(0)
+  satisFiyati     Float          @default(0) // KDV hariç net fiyat
+  kdvOrani        Int            @default(20) // 1, 10, 20
+  merkezStok      Float          @default(0)
+  osbStok         Float          @default(0)
+  kritikStok      Float          @default(0)
+  barkod          String?
+  tedarikciAdi    String?
+  aktif           Boolean        @default(true)
+  uyariNotu       String?
+  createdAt       DateTime       @default(now())
+  stokHareketleri StokHareket[]
+  siparisKalemleri SiparisKalem[]
+}
+
+model StokHareket {
+  id          Int      @id @default(autoincrement())
+  urunId      Int
+  urun        Urun     @relation(fields: [urunId], references: [id])
+  depo        String   // MERKEZ, OSB
+  islemTipi   String   // ACILIS, GIRIS, CIKIS, TRANSFER_GIRIS, TRANSFER_CIKIS, SAYIM
+  miktar      Float    // + giriş, - çıkış (anaBirim cinsinden)
+  belgeNo     String?
+  aciklama    String?
+  tarih       DateTime @default(now())
+}
+
+model Siparis {
+  id             Int            @id @default(autoincrement())
+  siparisNo      String         @unique
+  clientUuid     String?        @unique // Mobil offline çift kayıt koruması
+  cariId         Int
+  cari           Cari           @relation(fields: [cariId], references: [id])
+  satisciAdi     String?
+  durum          String         @default("ONAYLANDI") // PATRON_ONAYI_BEKLIYOR, ONAYLANDI, KISMI_SEVK, TAMAMLANDI, REDDEDILDI
+  genelIskonto   Float          @default(0) // Yüzde (%)
+  araToplam      Float          @default(0)
+  kdvToplam      Float          @default(0)
+  genelToplam    Float          @default(0)
+  aciklama       String?
+  tarih          DateTime       @default(now())
+  kalemler       SiparisKalem[]
+  irsaliyeler    Irsaliye[]
+  faturalar      Fatura[]
+}
+
+model SiparisKalem {
+  id             Int     @id @default(autoincrement())
+  siparisId      Int
+  siparis        Siparis @relation(fields: [siparisId], references: [id])
+  urunId         Int
+  urun           Urun    @relation(fields: [urunId], references: [id])
+  birim          String  // Sipariş verilen birim (ör. KG veya TORBA)
+  miktar         Float
+  sevkEdilen     Float   @default(0)
+  birimFiyat     Float
+  satirIskonto   Float   @default(0) // Yüzde (%)
+  kdvOrani       Int
+  netTutar       Float
+  kdvTutar       Float
+  toplamTutar    Float
+}
+
+model Irsaliye {
+  id          Int      @id @default(autoincrement())
+  irsaliyeNo  String   @unique
+  siparisId   Int
+  siparis     Siparis  @relation(fields: [siparisId], references: [id])
+  depo        String   @default("MERKEZ") // MERKEZ, OSB
+  detayJson   String   // Sevk edilen kalemler JSON
+  faturalandi Boolean  @default(false)
+  tarih       DateTime @default(now())
+}
+
+model Fatura {
+  id           Int      @id @default(autoincrement())
+  faturaNo     String   @unique
+  cariId       Int
+  cari         Cari     @relation(fields: [cariId], references: [id])
+  siparisId    Int?
+  siparis      Siparis? @relation(fields: [siparisId], references: [id])
+  araToplam    Float
+  iskontoTutar Float
+  kdvToplam    Float
+  genelToplam  Float
+  detayJson    String   // Fatura kalemleri ve KDV kırılımı JSON
+  tarih        DateTime @default(now())
+  vadeTarihi   DateTime
+}
+
+model Tahsilat {
+  id          Int      @id @default(autoincrement())
+  makbuzNo    String   @unique
+  cariId      Int
+  cari        Cari     @relation(fields: [cariId], references: [id])
+  odemeTuru   String   // NAKIT, HAVALE, KREDI_KARTI, CEK
+  tutar       Float
+  doviz       String   @default("TRY")
+  kur         Float    @default(1)
+  cekVade     DateTime?
+  cekDurumu   String?  // PORTFOYDE, TAHSIL_EDILDI, KARSILIKSIZ
+  aciklama    String?
+  tarih       DateTime @default(now())
+}
