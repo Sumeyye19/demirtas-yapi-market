@@ -1,0 +1,9 @@
+{
+  "name": "Demirtaş Yapı Market ERP",
+  "short_name": "Demirtaş ERP",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#d97706",
+  "description": "Merkez & OSB Depo, Saha Satış, Ön Muhasebe ve e-Fatura Yönetim Sistemi"
+}
